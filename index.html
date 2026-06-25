@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расчёт инсоляции и КЕО — для квартир и офисов | по графикам Данилюка</title>
+<meta name="description" content="Профессиональный расчёт инсоляции и коэффициента естественной освещённости (КЕО) для квартир и офисов. Для согласований, перепланировок и проектов. От 15 500 ₽, всё онлайн.">
+<link rel="icon" type="image/png" href="avatar.png">
+<meta property="og:title" content="Расчёт инсоляции и КЕО">
+<meta property="og:description" content="Профессиональный расчёт инсоляции и КЕО для квартир и офисов — по графикам Данилюка. Для согласований и проектов.">
+<meta property="og:image" content="avatar.png">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --navy:#0a1f38; --navy2:#0d2748; --navy3:#102e54;
+    --gold:#ffd166; --gold2:#ffb02e; --teal:#4ecdc4;
+    --text:#e9eef6; --muted:#9fb2cc; --line:rgba(255,209,102,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text); background:var(--navy); line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .gold{color:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:#231a00;font-weight:700;font-size:1.05rem;
+    padding:16px 30px;border-radius:14px;border:none;cursor:pointer;
+    box-shadow:0 10px 30px rgba(255,176,46,.28);transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,176,46,.4)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--gold);background:rgba(255,209,102,.06)}
+
+  /* ---------- HERO ---------- */
+  header{position:relative;overflow:hidden;
+    background:radial-gradient(1200px 600px at 70% -10%,var(--navy3),var(--navy) 60%);}
+  .sun{position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,209,102,.9),rgba(255,176,46,.25) 45%,transparent 70%);
+    filter:blur(2px);animation:pulse 6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+  .rays{position:absolute;top:-200px;right:-200px;width:700px;height:700px;opacity:.25;
+    background:repeating-conic-gradient(from 0deg at 50% 50%,var(--gold) 0deg 2deg,transparent 2deg 16deg);
+    border-radius:50%;animation:spin 90s linear infinite;mask:radial-gradient(circle,transparent 30%,#000 31%);}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero{position:relative;z-index:2;padding:78px 0 96px}
+  .hero .logo{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.4);margin-bottom:26px}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.5px;font-weight:800}
+  .hero p.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);margin:20px 0 14px;max-width:620px}
+  .pricepill{display:inline-block;margin:8px 0 30px;padding:9px 18px;border:1px solid var(--line);
+    border-radius:999px;color:var(--gold);font-weight:600;background:rgba(255,209,102,.05)}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:70px 0;border-top:1px solid rgba(255,255,255,.05)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;letter-spacing:-.4px;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:40px;font-size:1.05rem}
+  .grid{display:grid;gap:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:linear-gradient(180deg,var(--navy2),var(--navy));border:1px solid rgba(255,255,255,.06);
+    border-radius:18px;padding:26px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--line);transform:translateY(-3px)}
+  .card .ic{font-size:1.9rem;margin-bottom:12px}
+  .card h3{font-size:1.18rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.99rem}
+  .steps{counter-reset:s}
+  .step{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .step:last-child{border-bottom:none}
+  .step .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(255,209,102,.1);color:var(--gold);font-weight:800;font-size:1.2rem}
+  .step h3{font-size:1.12rem;margin-bottom:4px}
+  .step p{color:var(--muted)}
+  .docs li{list-style:none;padding:14px 0 14px 38px;position:relative;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text)}
+  .docs li:before{content:"📎";position:absolute;left:0;top:13px}
+  .docs li b{color:var(--gold);font-weight:600}
+  .docs li.req:after{content:"обязательно";float:right;font-size:.72rem;color:var(--gold2);
+    border:1px solid var(--line);padding:2px 9px;border-radius:999px;margin-top:3px}
+
+  /* ---------- PRICE ---------- */
+  .pricebox{background:linear-gradient(135deg,var(--navy3),var(--navy2));border:1px solid var(--line);
+    border-radius:22px;padding:42px;text-align:center}
+  .pricebox .big{font-size:3rem;font-weight:800;color:var(--gold)}
+  .pricebox .small{color:var(--muted)}
+  .incl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0 30px}
+  .incl span{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    padding:8px 14px;border-radius:999px;font-size:.92rem;color:var(--text)}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{text-align:center;background:radial-gradient(800px 400px at 50% 0%,var(--navy3),var(--navy) 70%)}
+  .final h2{margin-bottom:10px}
+  .final .sub{margin:0 auto 30px}
+
+  footer{padding:40px 0 60px;border-top:1px solid rgba(255,255,255,.07);color:var(--muted);font-size:.9rem}
+  footer .links{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+  footer .links a:hover{color:var(--gold)}
+  footer .req{font-size:.82rem;color:#6f83a0;line-height:1.7}
+
+  @media(max-width:780px){.g3,.g2{grid-template-columns:1fr}.hero{padding:54px 0 70px}.pricebox{padding:30px 20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="rays"></div><div class="sun"></div>
+  <div class="wrap hero">
+    <img src="avatar.png" alt="Расчёт инсоляции и КЕО" class="logo">
+    <h1>Расчёт <span class="gold">инсоляции</span> и <span class="gold">КЕО</span></h1>
+    <p class="lead">Профессиональный расчёт инсоляции и коэффициента естественной освещённости для квартир и офисов — по графикам Данилюка. Для согласований, перепланировок, проектов и экспертизы.</p>
+    <div class="pricepill">от 15 500 ₽ за объект · всё онлайн</div>
+    <div class="cta-row">
+      <a class="btn" href="https://t.me/keo_insolyacia_bot">📐 Заказать расчёт</a>
+      <a class="btn ghost" href="https://t.me/keo_insolyacia">Наш Telegram-канал</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Что такое инсоляция и КЕО</h2>
+    <p class="sub">И почему их расчёт требуют при согласовании и проектировании.</p>
+    <div class="grid g3">
+      <div class="card"><div class="ic">☀️</div><h3>Инсоляция</h3><p>Продолжительность прямого солнечного облучения помещений. Нормируется СанПиН — без неё не согласуют перепланировку или проект.</p></div>
+      <div class="card"><div class="ic">💡</div><h3>КЕО</h3><p>Коэффициент естественной освещённости — отношение света внутри помещения к свету снаружи. Показывает, достаточно ли в комнате дневного света по нормам.</p></div>
+      <div class="card"><div class="ic">📐</div><h3>Графики Данилюка</h3><p>Признанная методика расчёта КЕО. Результат — официальный раздел, который принимают экспертиза, суд и согласующие органы.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Когда нужен расчёт</h2>
+    <p class="sub">Типичные ситуации, в которых без раздела по инсоляции и КЕО не обойтись.</p>
+    <div class="grid g2">
+      <div class="card"><h3>🏠 Перепланировка квартиры</h3><p>Объединение комнат, перенос кухни, новые проёмы — согласующие органы требуют подтверждения норм освещённости.</p></div>
+      <div class="card"><h3>🏢 Перевод и проект офиса</h3><p>Перевод помещения в нежилое, проектная документация, реконструкция — нужен раздел по инсоляции/КЕО.</p></div>
+      <div class="card"><h3>⚖️ Экспертиза и суд</h3><p>Спорные ситуации по затенению, заключения для экспертизы и судебных разбирательств.</p></div>
+      <div class="card"><h3>📋 Согласование документации</h3><p>Часть проектной документации при строительстве и реконструкции зданий.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Как это работает</h2>
+    <p class="sub">Весь процесс — в Telegram-боте, не выходя из дома. От заявки до готового расчёта.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Оставляете заявку</h3><p>В боте указываете тип объекта (квартира или офис) и точный адрес.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Загружаете документы</h3><p>Прямо в чат — план, выписку ЕГРН и чертежи. Никаких визитов в офис.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Мы считаем</h3><p>Расчёт выполняет профессиональный проектировщик по графикам Данилюка.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Получаете результат</h3><p>Готовый раздел приходит вам в тот же чат — можно подавать на согласование.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Какие документы нужны</h2>
+    <p class="sub">Подготовьте заранее — загрузить можно прямо в боте.</p>
+    <ul class="docs">
+      <li>Тип объекта — <b>квартира или офис</b></li>
+      <li>Точный <b>адрес</b> объекта</li>
+      <li><b>Поэтажный план</b></li>
+      <li class="req"><b>Выписка ЕГРН в PDF</b> — с планом квартиры</li>
+      <li class="req"><b>Чертежи помещения</b> в редактируемом виде (dwg/dxf)</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="pricebox">
+      <div class="small">Стоимость расчёта</div>
+      <div class="big">15 500 ₽</div>
+      <div class="small">за один объект (квартиру или помещение)</div>
+      <div class="incl">
+        <span>☀️ Инсоляция</span><span>💡 КЕО</span><span>📐 По графикам Данилюка</span>
+        <span>📄 Готовый раздел</span><span>💻 Полностью онлайн</span>
+      </div>
+      <a class="btn" href="https://t.me/keo_insolyacia_bot">📐 Заказать расчёт</a>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Готовы рассчитать ваш объект?</h2>
+    <p class="sub">Оставьте заявку в Telegram — ответим и примем документы прямо в чате.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn" href="https://t.me/keo_insolyacia_bot">📐 Открыть бота</a>
+      <a class="btn ghost" href="https://t.me/keo_insolyacia">Подписаться на канал</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://t.me/keo_insolyacia_bot">📐 Бот заявок</a>
+      <a href="https://t.me/keo_insolyacia">📣 Telegram-канал</a>
+      <a href="https://max.ru/id183474446770_biz4">MAX-канал</a>
+    </div>
+    <div class="req">
+      Услуги оказывает ИП Золотарев Юрий Николаевич · ИНН 183474446770 · ОГРНИП 320183200041847<br>
+      © 2026 Расчёт инсоляции и КЕО. Расчёт инсоляции и коэффициента естественной освещённости для квартир и офисов.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

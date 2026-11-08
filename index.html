@@ -228,5 +228,23 @@
   </div>
 </footer>
 
+<script>
+// Анонимный счётчик для ежедневной сводки: только событие и откуда пришёл. Без cookie и номеров посетителей.
+(function(){
+  var U='https://rinazolotareva.ru/keo-api/t.php',src='direct';
+  try{
+    var q=new URLSearchParams(location.search).get('utm_source');
+    if(q) src=q; else if(document.referrer) src=new URL(document.referrer).hostname;
+  }catch(e){}
+  function hit(ev){
+    if(!window.fetch) return;
+    fetch(U+'?e='+ev+'&s='+encodeURIComponent(src),{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(function(){});
+  }
+  hit('visit');
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('a[href*="keo_insolyacia_bot"]')) hit('bot');
+  },true);
+})();
+</script>
 </body>
 </html>
